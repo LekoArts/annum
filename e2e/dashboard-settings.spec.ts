@@ -53,3 +53,37 @@ test('settings survive a reload and the popover closes on Escape', async ({ page
 	// The stored cache is still fresh, so the reload must not spend another sync request
 	expect(sync.requests).toHaveLength(1)
 })
+
+test('an open popover follows its trigger while the grid scrolls', async ({ page }) => {
+	await page.setViewportSize({ width: 900, height: 420 })
+	await openDashboard(page, { year: 2022, types: 'movies,shows' })
+
+	// One column in screenshot mode makes the two posters taller than the viewport
+	await page.getByRole('button', { name: 'Dashboard settings' }).click()
+	await page.getByRole('switch', { name: 'Screenshot mode' }).click()
+	await page.getByRole('spinbutton', { name: 'Columns' }).fill('1')
+	await page.keyboard.press('Escape')
+
+	const trigger = page.getByRole('group', { name: 'Collection controls' }).getByRole('button').first()
+	await trigger.click()
+
+	const panel = page.getByRole('dialog', { name: 'Media types' })
+	await expect(panel).toBeVisible()
+
+	const gap = async (): Promise<number> => {
+		const [t, p] = await Promise.all([trigger.boundingBox(), panel.boundingBox()])
+		return p!.y - (t!.y + t!.height)
+	}
+
+	await expect.poll(gap).toBeCloseTo(8, 0)
+
+	await page.mouse.move(700, 350)
+	await page.mouse.wheel(0, 50)
+	await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+	// The panel follows the trigger instead of freezing where it opened
+	await expect.poll(gap).toBeCloseTo(8, 0)
+
+	// Once the trigger scrolls out of view the menu closes instead of floating at the top
+	await page.mouse.wheel(0, 200)
+	await expect(panel).toBeHidden()
+})

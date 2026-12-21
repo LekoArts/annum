@@ -79,9 +79,25 @@
 		const next = event.key === 'Home' ? 0 : event.key === 'End' ? controls.length - 1 : current < 0 ? (event.key === 'ArrowUp' ? controls.length - 1 : 0) : (current + (event.key === 'ArrowUp' ? -1 : 1) + controls.length) % controls.length
 		controls[next]?.focus()
 	}
+
+	$effect(() => {
+		// Scroll does not bubble, so the listener has to sit in the capture phase to hear the grid move.
+		const reposition = (): void => {
+			if (!open)
+				return
+			const rect = anchor.getBoundingClientRect()
+			if (rect.bottom <= 0 || rect.top >= window.innerHeight)
+				panel.hidePopover()
+			else
+				place()
+		}
+		window.addEventListener('scroll', reposition, { capture: true, passive: true })
+
+		return () => window.removeEventListener('scroll', reposition, { capture: true })
+	})
 </script>
 
-<svelte:window onkeydown={triggerKeyboard} onresize={() => open && place()} onscrollcapture={() => open && place()} />
+<svelte:window onkeydown={triggerKeyboard} onresize={() => open && place()} />
 
 <div bind:this={anchor} class='flex shrink-0'>
 	{@render trigger(open, toggle, id)}
