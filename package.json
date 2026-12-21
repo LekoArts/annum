@@ -3,7 +3,7 @@
 	"type": "module",
 	"version": "0.0.1",
 	"private": true,
-	"packageManager": "pnpm@12.21.0",
+	"packageManager": "pnpm@12.30.1",
 	"license": "MIT",
 	"imports": {
 		"#lib/*": "./src/lib/*",
@@ -24,31 +24,31 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"better-auth": "^1.7.27"
+		"better-auth": "^1.7.31"
 	},
 	"devDependencies": {
 		"@antfu/eslint-config": "^10.0.0",
-		"@fontsource-variable/bricolage-grotesque": "^5.3.0",
-		"@fontsource-variable/inter": "^5.3.0",
-		"@playwright/test": "^1.65.1",
-		"@sveltejs/adapter-netlify": "^7.0.1",
+		"@fontsource-variable/bricolage-grotesque": "^5.3.2",
+		"@fontsource-variable/inter": "^5.3.2",
+		"@playwright/test": "^1.66.1",
+		"@sveltejs/adapter-netlify": "^7.1.1",
 		"@sveltejs/enhanced-img": "^1.0.1",
-		"@sveltejs/kit": "^3.4.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/lodash-es": "^4.17.12",
-		"@vitest/coverage-v8": "^5.1.1",
-		"eslint": "^10.15.0",
+		"@vitest/coverage-v8": "^5.1.2",
+		"eslint": "^10.17.0",
 		"eslint-plugin-svelte": "^3.24.1",
 		"happy-dom": "^21.0.4",
 		"lodash-es": "^4.18.1",
-		"svelte": "^5.59.1",
-		"svelte-check": "^4.7.8",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.1",
 		"tailwindcss": "^4.3.5",
 		"tslib": "^2.9.1",
-		"typescript": "^6.0.0",
-		"vite": "^8.3.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.5",
 		"vite-plugin-devtools-json": "^1.1.2",
-		"vitest": "^5.1.1"
+		"vitest": "^5.1.2"
 	}
 }

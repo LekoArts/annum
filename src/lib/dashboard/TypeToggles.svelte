@@ -42,7 +42,7 @@
 	{/snippet}
 	<div role='group' aria-label='Include media types'>
 		{#each SIMKL_MEDIA_TYPES as type (type)}
-			{@const selected = types.includes(type)}
+			{const selected = $derived(types.includes(type))}
 			<label class='flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 hover:bg-(--active) has-disabled:cursor-default has-disabled:hover:bg-transparent has-disabled:opacity-60'>
 				<input class='size-4.5 shrink-0 accent-(--accent)' type='checkbox' checked={selected} disabled={selected && types.length === 1} onchange={() => toggle(type)} />
 				<span class='text-[0.9375rem]'>{MEDIA_TYPE_LABELS[type]}</span>

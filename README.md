@@ -59,7 +59,7 @@ pnpm build
 
 Preview that build locally with `pnpm preview`.
 
-TypeScript is held on 6.x: SvelteKit needs the JavaScript compiler API that TypeScript 7 removed, and `svelte-check` and `@typescript-eslint` still declare peers below 7. Bump it once those support 7.
+TypeScript is held on 6.x: `@typescript-eslint` 8 does not support TypeScript 7 yet (typescript-eslint#10940). SvelteKit 3.5 and `svelte-check` 4.8 do accept 7.1 (svelte-check experimentally, through `@sveltejs/ts-content-mapper` in `tsconfig.json`); bump once the lint toolchain supports 7.
 
 ## How it works
 
